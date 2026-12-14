@@ -57,6 +57,12 @@ img.is-dark-background {
 /* Exclude CTA cards with colored backgrounds from custom text color, but allow transparent ones */
 {{#each ctaBgColors}}
 .post-content-row .kg-cta-bg-{{this}} .kg-cta-text p,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h1,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h2,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h3,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h4,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h5,
+.post-content-row .kg-cta-bg-{{this}} .kg-cta-text h6,
 .post-content-row .kg-cta-bg-{{this}} .kg-cta-text ul,
 .post-content-row .kg-cta-bg-{{this}} .kg-cta-text ul li,
 .post-content-row .kg-cta-bg-{{this}} .kg-cta-text ol,
@@ -159,6 +165,14 @@ img.is-dark-background {
     background-color: {{headerBackgroundColor}};
     {{/if}}
     color: {{postTitleColor}};
+}
+
+/* Outlook's Word engine ignores `inherit`, so repeat the `.post-title > table td` values */
+.post-title-heading {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: {{titleWeight}};
 }
 
 .post-title a {
@@ -494,7 +508,7 @@ h3.latest-posts-header {
 .manage-subscription {
     font-size: 15px;
     font-weight: 400;
-    text-align: right;
+    text-align: {{#if (eq site.direction "rtl")}}left{{else}}right{{/if}};
     line-height: 1.45;
     vertical-align: bottom;
 }
@@ -1089,7 +1103,7 @@ a[data-flickr-embed] img {
     table.body .manage-subscription {
         display: inline-block;
         width: 100%;
-        text-align: left !important;
+        text-align: {{#if (eq site.direction "rtl")}}right{{else}}left{{/if}} !important;
         font-size: 13px !important;
     }
 
@@ -1166,12 +1180,6 @@ a[data-flickr-embed] img {
    .kg-card-figcaption p, .kg-card-figcaption p span {
         font-size: 13px!important;
    }
-}
-
-@media all {
-    .subscription-details p.hidden {
-        display: none !important;
-    }
 }
 
 {{#if showBadge}}
